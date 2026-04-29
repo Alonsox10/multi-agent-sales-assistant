@@ -1,0 +1,72 @@
+CREATE TABLE usuarios (
+    id SERIAL PRIMARY KEY,
+    nombre VARCHAR(100),
+    email VARCHAR(150) UNIQUE,
+    creado_en TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+
+CREATE TABLE sesiones (
+    id SERIAL PRIMARY KEY,
+    usuario_id INTEGER REFERENCES usuarios(id),
+    session_id   UUID UNIQUE NOT NULL,
+    creado_en TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+
+CREATE TABLE productos (
+    id SERIAL PRIMARY KEY,
+    nombre VARCHAR(150),
+    descripcion TEXT,
+    precio DECIMAL(10,2),
+    categoria VARCHAR(100),
+    stock INTEGER,
+    creado_en TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+
+CREATE TABLE ordenes (
+    id SERIAL PRIMARY KEY,
+    usuario_id INTEGER REFERENCES usuarios(id),
+    producto_id INTEGER REFERENCES productos(id),
+    cantidad INTEGER,
+    total DECIMAL(10,2),
+    estado VARCHAR(50), -- 'pendiente', 'pagado', etc
+    creado_en TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+
+
+CREATE TABLE memoria_usuario (
+    id SERIAL PRIMARY KEY,
+    usuario_id INTEGER REFERENCES usuarios(id),
+    clave VARCHAR(100),
+    valor TEXT,
+    actualizado_en TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+
+
+INSERT INTO productos (nombre, descripcion, precio, categoria, stock) VALUES
+('Zapatillas Running Nike Air Zoom', 'Zapatillas ligeras ideales para correr largas distancias', 320.00, 'zapatillas', 15),
+('Zapatillas Adidas Ultraboost', 'Máxima comodidad y retorno de energía', 450.00, 'zapatillas', 10),
+('Zapatillas Puma Deportivas', 'Modelo económico para entrenamiento diario', 180.00, 'zapatillas', 20),
+
+('Laptop Gamer ASUS ROG', 'Laptop potente con RTX 4060, ideal para gaming', 5200.00, 'laptops', 5),
+('Laptop HP Pavilion', 'Laptop equilibrada para estudio y trabajo', 2800.00, 'laptops', 8),
+('MacBook Air M2', 'Laptop ligera y potente con chip M2', 4800.00, 'laptops', 6),
+
+('Audífonos Sony WH-1000XM5', 'Cancelación de ruido premium', 1200.00, 'audio', 12),
+('Audífonos JBL Tune 510BT', 'Audífonos inalámbricos económicos', 180.00, 'audio', 25),
+
+('Smartphone Samsung Galaxy S23', 'Gama alta con excelente cámara', 3500.00, 'smartphones', 7),
+('iPhone 14', 'Alto rendimiento y ecosistema Apple', 4200.00, 'smartphones', 9),
+('Xiaomi Redmi Note 12', 'Excelente relación calidad-precio', 900.00, 'smartphones', 18),
+
+('Monitor LG 27 pulgadas', 'Pantalla Full HD ideal para trabajo y gaming', 850.00, 'monitores', 10),
+('Monitor Samsung Curvo 24"', 'Experiencia inmersiva para juegos', 950.00, 'monitores', 7),
+
+('Teclado Mecánico Redragon', 'Teclado gamer con switches mecánicos', 250.00, 'accesorios', 14),
+('Mouse Logitech G502', 'Mouse gamer de alta precisión', 220.00, 'accesorios', 16)
+
+SELECT categoria FROM productos
