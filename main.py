@@ -2,8 +2,7 @@ from fastapi import FastAPI,HTTPException
 from pydantic import BaseModel, Field
 from typing import Literal
 from agents import Runner
-from app.agents.agent_products import agent_products
-from app.agents.recommending_agent import agent_recommending
+from app.agents.orquestator import agent_orquestator
 from loguru import logger
 
 
@@ -18,7 +17,7 @@ class Message(BaseModel):
 async def agent_endpoint(body: Message):
     try:
         logger.info(f"💬 Mensaje recibido: {body.message}")
-        response = await Runner.run(agent_recommending, input=body.message)
+        response = await Runner.run(agent_orquestator, input=body.message)
 
         logger.info(f"🤖 Respuesta generada: {response.final_output}")
         return {"response": response.final_output}
