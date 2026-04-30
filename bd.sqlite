@@ -70,3 +70,59 @@ INSERT INTO productos (nombre, descripcion, precio, categoria, stock) VALUES
 ('Mouse Logitech G502', 'Mouse gamer de alta precisión', 220.00, 'accesorios', 16)
 
 SELECT categoria FROM productos
+
+
+INSERT INTO productos (nombre, precio, categoria) VALUES
+('Nike Revolution 6', 150, 'zapatillas'),
+('Nike Downshifter 12', 200, 'zapatillas'),
+('Nike Pegasus 40', 450, 'zapatillas');
+
+
+
+INSERT INTO productos (nombre, precio, categoria) VALUES
+
+-- 👟 ZAPATILLAS
+('Nike Revolution 6', 150, 'zapatillas'),
+('Nike Downshifter 12', 200, 'zapatillas'),
+('Nike Air Zoom Pegasus 40', 450, 'zapatillas'),
+('Adidas Run Falcon 3', 140, 'zapatillas'),
+('Adidas Ultraboost 22', 500, 'zapatillas'),
+('Puma Flyer Runner', 120, 'zapatillas'),
+('Puma Velocity Nitro', 380, 'zapatillas'),
+
+-- 🎧 AUDIO
+('Audífonos JBL Tune 510BT', 180, 'audio'),
+('Audífonos Sony WH-CH520', 220, 'audio'),
+('Audífonos Sony WH-1000XM5', 1200, 'audio'),
+('Parlante Bluetooth JBL Go 3', 150, 'audio'),
+('Parlante Bose SoundLink Flex', 900, 'audio'),
+
+-- 💻 LAPTOPS
+('Laptop Lenovo IdeaPad 3', 1800, 'laptops'),
+('Laptop HP Pavilion 15', 2500, 'laptops'),
+('Laptop Dell Inspiron 15', 2700, 'laptops'),
+('Laptop ASUS ROG Strix G15', 5200, 'laptops'),
+('MacBook Air M2', 6000, 'laptops'),
+
+-- 📱 SMARTPHONES
+('Samsung Galaxy A14', 700, 'smartphones'),
+('Xiaomi Redmi Note 12', 900, 'smartphones'),
+('iPhone 13', 3200, 'smartphones'),
+('Samsung Galaxy S23', 3500, 'smartphones'),
+
+-- 🏋️ DEPORTE
+('Mancuernas Ajustables 20kg', 250, 'deporte'),
+('Esterilla Yoga Antideslizante', 90, 'deporte'),
+('Bicicleta Estática ProFit', 1200, 'deporte'),
+
+-- 🏠 HOGAR
+('Lámpara LED Escritorio', 80, 'hogar'),
+('Juego de Sábanas Algodón', 120, 'hogar'),
+('Aspiradora Xiaomi Vacuum', 950, 'hogar'),
+('Freidora de Aire 5L', 400, 'hogar'),
+
+-- 🎮 GAMING
+('Mouse Gaming Logitech G203', 150, 'gaming'),
+('Teclado Mecánico Redragon', 220, 'gaming'),
+('Monitor Gaming 24" 144Hz', 900, 'gaming'),
+('PlayStation 5', 3200, 'gaming');
