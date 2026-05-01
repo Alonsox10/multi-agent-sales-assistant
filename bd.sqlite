@@ -47,6 +47,17 @@ CREATE TABLE memoria_usuario (
 
 
 
+CREATE TABLE conversaciones (
+    id SERIAL PRIMARY KEY,
+    session_id VARCHAR(100),
+    role VARCHAR(20),
+    content TEXT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+
+
+
 INSERT INTO productos (nombre, descripcion, precio, categoria, stock) VALUES
 ('Zapatillas Running Nike Air Zoom', 'Zapatillas ligeras ideales para correr largas distancias', 320.00, 'zapatillas', 15),
 ('Zapatillas Adidas Ultraboost', 'Máxima comodidad y retorno de energía', 450.00, 'zapatillas', 10),
@@ -126,3 +137,6 @@ INSERT INTO productos (nombre, precio, categoria) VALUES
 ('Teclado Mecánico Redragon', 220, 'gaming'),
 ('Monitor Gaming 24" 144Hz', 900, 'gaming'),
 ('PlayStation 5', 3200, 'gaming');
+
+
+ALTER TABLE conversaciones ADD COLUMN user_id VARCHAR(100);
