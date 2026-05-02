@@ -1,56 +1,52 @@
- 🤖 Multi-Agent AI Sales Assistant
+ # 🛍️ Sistema Multi-Agente de Ventas con IA
 
-Sistema de asistente de ventas basado en múltiples agentes de IA usando OpenAI Agents SDK.
+## 🚀 Descripción
 
----
+Sistema backend construido con FastAPI que utiliza múltiples agentes de IA para recomendar productos de forma inteligente, usando herramientas y memoria persistente.
 
-## 🚀 Características
+## 🧠 Arquitectura
 
-- 🧠 Agente de productos (consulta DB)
-- 🎯 Agente recomendador (filtrado inteligente)
-- 🔧 Tools conectadas a PostgreSQL
-- 💾 Persistencia de datos
-- ⚡ Uso de agentes con system prompts optimizados
+* Agente de productos → búsqueda en base de datos
+* Agente recomendador → filtra por precio y criterio
+* Orquestador → decide qué agente usar
 
----
+## ⚙️ Tecnologías
 
-## 🏗️ Arquitectura
+* FastAPI
+* PostgreSQL
+* OpenAI Agents SDK
+* Python
 
-- FastAPI (backend)
-- PostgreSQL (base de datos)
-- OpenAI Agents SDK (agentes)
-- Tools personalizadas (queries reales)
+## 🧩 Funcionalidades
 
----
+* Búsqueda por nombre y categoría
+* Recomendación por precio (barato, caro, intermedio)
+* Memoria conversacional
+* Sistema multi-agente con orquestación
 
-## 🧪 Ejemplos
-
-### Input
-
-quiero zapatillas baratas
-
-
-### Output
-- Producto 1
-- Producto 2
-
----
-
-## 🧠 Lo interesante
-
-- Evita alucinaciones usando tools
-- Manejo de intención (precio, categoría)
-- Normalización de lenguaje natural
-
----
-
-## API key openai
-- Se recomienda tener una API key de OPENAI para poder probar el agente
-
-
-
-## ⚙️ Cómo ejecutar
+## ▶️ Cómo ejecutar
 
 ```bash
 pip install -r requirements.txt
 uvicorn app.main:app --reload
+```
+
+## 📌 Ejemplo de uso
+
+```json
+POST /agent
+
+{
+  "message": "quiero zapatillas baratas"
+}
+```
+
+## 🧠 Aprendizajes
+
+* Arquitectura multi-agente
+* Uso de tools en agentes
+* Manejo de memoria con base de datos
+* Orquestación de agentes
+
+```
+```
